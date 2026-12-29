@@ -1,0 +1,78 @@
+{% extends "core/base.html" %}
+{% block title %}Venda — Gerência Comercial{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="item-header">
+    <div>
+      <a href="{% url 'cliente_detalhe' venda.cliente.pk %}" class="item-title" style="font-size:1.15rem;">{{ venda.cliente.nome }}</a>
+      <div class="item-sub">{{ venda.descricao }}</div>
+      <div class="item-sub">Compra em {{ venda.data_compra|date:"d/m/Y" }}{% if venda.eh_fiado %} · Vencimento: {{ venda.data_vencimento|date:"d/m/Y" }}{% endif %}</div>
+    </div>
+    <div>
+      {% if venda.status == 'PAGA' %}
+        <span class="badge badge-success">Paga</span>
+      {% elif venda.esta_atrasada %}
+        <span class="badge badge-danger">Atrasada</span>
+      {% elif venda.status == 'PARCIAL' %}
+        <span class="badge badge-warning">Parcial</span>
+      {% else %}
+        <span class="badge badge-neutral">Aberta</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:14px; margin-bottom:0;">
+    <div class="stat">
+      <div class="stat-label">Total</div>
+      <div class="stat-value">R$ {{ venda.valor_total|floatformat:2 }}</div>
+    </div>
+    <div class="stat {% if venda.saldo_devedor > 0 %}stat-danger{% else %}stat-success{% endif %}">
+      <div class="stat-label">Falta pagar</div>
+      <div class="stat-value">R$ {{ venda.saldo_devedor|floatformat:2 }}</div>
+    </div>
+  </div>
+  <div class="item-sub" style="margin-top:10px;">Pago até agora: <strong>R$ {{ venda.total_pago|floatformat:2 }}</strong></div>
+
+  {% if whatsapp_url and venda.saldo_devedor > 0 %}
+    <div class="actions-row">
+      <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn-whatsapp">Cobrar no WhatsApp</a>
+    </div>
+  {% endif %}
+</div>
+
+{% if venda.saldo_devedor > 0 %}
+  <h2>Registrar pagamento</h2>
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="form-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-block">Abater valor</button>
+    </form>
+  </div>
+{% endif %}
+
+<h2>Pagamentos registrados</h2>
+{% for pag in venda.pagamentos.all %}
+  <div class="card">
+    <div class="item-header">
+      <div>
+        <div class="item-title">R$ {{ pag.valor_pago|floatformat:2 }}</div>
+        <div class="item-sub">{{ pag.data_pagamento|date:"d/m/Y" }} · {{ pag.get_forma_pagamento_display }}{% if pag.observacao %} · {{ pag.observacao }}{% endif %}</div>
+      </div>
+      <form method="post" action="{% url 'pagamento_excluir' pag.pk %}" onsubmit="return confirm('Remover este pagamento e recalcular o saldo?');">
+        {% csrf_token %}
+        <button type="submit" class="btn-danger-sm">Remover</button>
+      </form>
+    </div>
+  </div>
+{% empty %}
+  <div class="card empty">Nenhum pagamento registrado ainda.</div>
+{% endfor %}
+{% endblock %}

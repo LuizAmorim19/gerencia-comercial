@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#063b21">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>{% block title %}Gerência Comercial{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'icons/favicon.svg' %}">
+  <link rel="apple-touch-icon" href="{% static 'icons/favicon.svg' %}">
+  <link rel="manifest" href="{% url 'manifest_json' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a href="{% url 'dashboard' %}">Gerência Comercial</a>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Sair</button>
+      </form>
+    {% endif %}
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="msg {% if message.tags == 'info' %}msg-info{% endif %}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if user.is_authenticated %}
+  <nav class="bottom-nav">
+    <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Hoje</a>
+    <a href="{% url 'venda_nova' %}" class="{% if request.resolver_match.url_name == 'venda_nova' %}active{% endif %}">Adicionar venda</a>
+    <a href="{% url 'vendas_lista' %}" class="{% if request.resolver_match.url_name == 'vendas_lista' %}active{% endif %}">Vendas</a>
+    <a href="{% url 'clientes_lista' %}" class="{% if request.resolver_match.url_name == 'clientes_lista' %}active{% endif %}">Clientes</a>
+  </nav>
+  {% endif %}
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('{% url "service_worker" %}').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

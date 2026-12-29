@@ -1,0 +1,85 @@
+{% extends "core/base.html" %}
+{% block title %}Hoje — Gerência Comercial{% endblock %}
+{% block content %}
+<h1>Resumo de hoje ({{ hoje|date:"d/m/Y" }})</h1>
+
+<div class="grid-2">
+  <div class="stat stat-danger">
+    <div class="stat-label">A receber (fiado)</div>
+    <div class="stat-value">R$ {{ total_a_receber|floatformat:2 }}</div>
+  </div>
+  <div class="stat stat-success">
+    <div class="stat-label">Recebido no mês</div>
+    <div class="stat-value">R$ {{ recebido_no_mes|floatformat:2 }}</div>
+  </div>
+</div>
+
+<div class="actions-row" style="margin-bottom: 16px;">
+  <a href="{% url 'venda_nova' %}" class="btn" style="flex:1;">Adicionar venda</a>
+  <a href="{% url 'cliente_novo' %}" class="btn btn-outline" style="flex:1;">+ Novo cliente</a>
+</div>
+
+<h2>Atrasadas ({{ total_atrasadas }})</h2>
+{% for venda in atrasadas %}
+  <div class="card">
+    <div class="item-header">
+      <div>
+        <a href="{% url 'venda_detalhe' venda.pk %}" class="item-title">{{ venda.cliente.nome }}</a>
+        <div class="item-sub">{{ venda.descricao }}</div>
+        <div class="item-sub">Venceu em {{ venda.data_vencimento|date:"d/m/Y" }}</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="badge badge-danger">Atrasada</div>
+        <div style="font-weight:700; margin-top:4px;">R$ {{ venda.saldo_devedor|floatformat:2 }}</div>
+      </div>
+    </div>
+    <div class="actions-row">
+      <a href="{% url 'venda_detalhe' venda.pk %}" class="btn btn-outline" style="padding:8px 12px; font-size:0.85rem;">Registrar pagamento</a>
+      {% if venda.whatsapp_url %}
+        <a href="{{ venda.whatsapp_url }}" target="_blank" rel="noopener" class="btn-whatsapp">Cobrar no WhatsApp</a>
+      {% endif %}
+    </div>
+  </div>
+{% empty %}
+  <div class="card empty">Nenhuma venda atrasada.</div>
+{% endfor %}
+
+<h2>Vencem hoje ({{ total_vencem_hoje }})</h2>
+{% for venda in vencem_hoje %}
+  <div class="card">
+    <div class="item-header">
+      <div>
+        <a href="{% url 'venda_detalhe' venda.pk %}" class="item-title">{{ venda.cliente.nome }}</a>
+        <div class="item-sub">{{ venda.descricao }}</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="badge badge-warning">Hoje</div>
+        <div style="font-weight:700; margin-top:4px;">R$ {{ venda.saldo_devedor|floatformat:2 }}</div>
+      </div>
+    </div>
+    <div class="actions-row">
+      <a href="{% url 'venda_detalhe' venda.pk %}" class="btn btn-outline" style="padding:8px 12px; font-size:0.85rem;">Registrar pagamento</a>
+      {% if venda.whatsapp_url %}
+        <a href="{{ venda.whatsapp_url }}" target="_blank" rel="noopener" class="btn-whatsapp">Lembrar no WhatsApp</a>
+      {% endif %}
+    </div>
+  </div>
+{% empty %}
+  <div class="card empty">Nada vencendo hoje.</div>
+{% endfor %}
+
+<h2>Próximos vencimentos</h2>
+{% for venda in a_vencer %}
+  <div class="card">
+    <div class="item-header">
+      <div>
+        <a href="{% url 'venda_detalhe' venda.pk %}" class="item-title">{{ venda.cliente.nome }}</a>
+        <div class="item-sub">{{ venda.descricao }} · Vence {{ venda.data_vencimento|date:"d/m/Y" }}</div>
+      </div>
+      <div style="font-weight:700;">R$ {{ venda.saldo_devedor|floatformat:2 }}</div>
+    </div>
+  </div>
+{% empty %}
+  <div class="card empty">Nenhum fiado futuro em aberto.</div>
+{% endfor %}
+{% endblock %}

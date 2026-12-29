@@ -1,0 +1,33 @@
+{% extends "core/base.html" %}
+{% block title %}Clientes — Gerência Comercial{% endblock %}
+{% block content %}
+<div class="item-header" style="margin-bottom: 12px;">
+  <h1 style="margin:0;">Clientes</h1>
+  <a href="{% url 'cliente_novo' %}" class="btn" style="padding:8px 14px; font-size:0.88rem;">+ Novo</a>
+</div>
+
+<form method="get" class="card" style="padding:10px; display:flex; gap:8px;">
+  <input type="text" name="q" value="{{ busca }}" placeholder="Buscar por nome..." style="flex:1; padding:10px; border:1px solid var(--border); border-radius:8px; font-size:0.95rem;">
+  <button type="submit" class="btn" style="padding:8px 14px;">Buscar</button>
+</form>
+
+{% for item in clientes_com_divida %}
+  <a href="{% url 'cliente_detalhe' item.cliente.pk %}" class="card" style="display:block; color:inherit;">
+    <div class="item-header">
+      <div>
+        <div class="item-title">{{ item.cliente.nome }}</div>
+        {% if item.cliente.telefone %}<div class="item-sub">{{ item.cliente.telefone }}</div>{% endif %}
+      </div>
+      <div style="text-align:right;">
+        {% if item.divida > 0 %}
+          <span class="badge badge-danger">Deve R$ {{ item.divida|floatformat:2 }}</span>
+        {% else %}
+          <span class="badge badge-success">Em dia</span>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+{% empty %}
+  <div class="card empty">Nenhum cliente encontrado.</div>
+{% endfor %}
+{% endblock %}

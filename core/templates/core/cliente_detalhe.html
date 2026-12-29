@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+{% block title %}{{ cliente.nome }} — Gerência Comercial{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="item-header">
+    <div>
+      <h1 style="margin:0;">{{ cliente.nome }}</h1>
+      {% if cliente.telefone %}<div class="item-sub">WhatsApp: {{ cliente.telefone }}</div>{% endif %}
+      {% if cliente.limite_fiado %}<div class="item-sub">Limite de fiado: R$ {{ cliente.limite_fiado|floatformat:2 }}</div>{% endif %}
+    </div>
+    <a href="{% url 'cliente_editar' cliente.pk %}" class="btn btn-outline" style="padding:8px 12px; font-size:0.85rem;">Editar</a>
+  </div>
+  <div style="margin-top:12px;">
+    <strong>Dívida total em aberto:</strong>
+    <span style="color: {% if divida_total > 0 %}var(--danger){% else %}var(--success){% endif %}; font-weight:700;">
+      R$ {{ divida_total|floatformat:2 }}
+    </span>
+  </div>
+  <div class="actions-row">
+    <a href="{% url 'venda_nova' %}?cliente={{ cliente.pk }}" class="btn">+ Nova venda para este cliente</a>
+  </div>
+</div>
+
+<h2>Histórico de compras</h2>
+{% for venda in vendas %}
+  <div class="card">
+    <div class="item-header">
+      <div>
+        <a href="{% url 'venda_detalhe' venda.pk %}" class="item-title">{{ venda.descricao }}</a>
+        <div class="item-sub">{{ venda.data_compra|date:"d/m/Y" }}{% if venda.eh_fiado %} · Fiado (vence {{ venda.data_vencimento|date:"d/m/Y" }}){% endif %}</div>
+      </div>
+      <div style="text-align:right;">
+        {% if venda.status == 'PAGA' %}
+          <span class="badge badge-success">Paga</span>
+        {% elif venda.esta_atrasada %}
+          <span class="badge badge-danger">Atrasada</span>
+        {% elif venda.status == 'PARCIAL' %}
+          <span class="badge badge-warning">Parcial</span>
+        {% else %}
+          <span class="badge badge-neutral">Aberta</span>
+        {% endif %}
+        <div style="font-weight:700; margin-top:4px;">R$ {{ venda.valor_total|floatformat:2 }}</div>
+        {% if venda.saldo_devedor > 0 %}
+          <div class="item-sub">Falta: R$ {{ venda.saldo_devedor|floatformat:2 }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <div class="card empty">Nenhuma venda registrada para este cliente.</div>
+{% endfor %}
+{% endblock %}

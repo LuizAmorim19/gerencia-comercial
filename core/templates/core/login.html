@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+{% block title %}Entrar — Gerência Comercial{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 400px; margin: 40px auto;">
+  <h1>Entrar no sistema</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.errors %}
+      <ul class="errorlist"><li>Usuário ou senha inválidos.</li></ul>
+    {% endif %}
+    <div class="form-field">
+      <label for="id_username">Usuário</label>
+      <input type="text" name="username" id="id_username" required autofocus>
+    </div>
+    <div class="form-field">
+      <label for="id_password">Senha</label>
+      <input type="password" name="password" id="id_password" required>
+    </div>
+    <button type="submit" class="btn btn-block">Entrar</button>
+  </form>
+</div>
+{% endblock %}

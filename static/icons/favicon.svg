@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gerência Comercial">
+  <rect width="64" height="64" rx="14" fill="#063b21"/>
+  <rect x="14" y="34" width="9" height="16" rx="2.5" fill="#16833c"/>
+  <rect x="27.5" y="25" width="9" height="25" rx="2.5" fill="#22c55e"/>
+  <rect x="41" y="16" width="9" height="34" rx="2.5" fill="#3ee57d"/>
+  <path d="M14 28 L29 18 L39 22 L50 11" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="11" r="3" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "Gerência Comercial",
+  "short_name": "Gerência",
+  "description": "Controle de vendas, clientes e fiado com alertas de vencimento.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#063b21",
+  "theme_color": "#063b21",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/static/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

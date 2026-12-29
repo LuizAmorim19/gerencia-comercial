@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+{% block title %}{{ titulo }} — Gerência Comercial{% endblock %}
+{% block content %}
+<h1>{{ titulo }}</h1>
+<div class="card">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="help-text">{{ field.help_text }}</div>{% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-block">Salvar</button>
+  </form>
+</div>
+{% endblock %}

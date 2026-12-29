@@ -1,0 +1,24 @@
+# Ambiente virtual
+venv/
+.venv/
+
+# Segredos e ambiente local
+.env
+*.env
+
+# Banco de dados local (não suba dados reais de clientes!)
+db.sqlite3
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Arquivos estáticos coletados em produção
+staticfiles/
+
+# IDE / Sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,89 @@
+{% extends "core/base.html" %}
+{% block title %}Adicionar venda — Gerência Comercial{% endblock %}
+{% block content %}
+<h1>Adicionar venda</h1>
+<div class="card">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="form-field">
+      <label for="{{ form.cliente.id_for_label }}">{{ form.cliente.label }}</label>
+      {{ form.cliente }}
+      {{ form.cliente.errors }}
+    </div>
+
+    <div class="form-field" style="background:#f3f6f4; border:1px dashed var(--border); padding:12px; border-radius:10px;">
+      <label for="{{ form.novo_cliente_nome.id_for_label }}">{{ form.novo_cliente_nome.label }}</label>
+      {{ form.novo_cliente_nome }}
+      {{ form.novo_cliente_nome.errors }}
+      <div style="margin-top:8px;">
+        <label for="{{ form.novo_cliente_telefone.id_for_label }}">{{ form.novo_cliente_telefone.label }}</label>
+        {{ form.novo_cliente_telefone }}
+        {{ form.novo_cliente_telefone.errors }}
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="{{ form.descricao.id_for_label }}">{{ form.descricao.label }}</label>
+      {{ form.descricao }}
+      {{ form.descricao.errors }}
+    </div>
+
+    <div class="grid-2" style="margin-bottom:0;">
+      <div class="form-field">
+        <label for="{{ form.valor_total.id_for_label }}">{{ form.valor_total.label }}</label>
+        {{ form.valor_total }}
+        {{ form.valor_total.errors }}
+      </div>
+      <div class="form-field">
+        <label for="{{ form.data_compra.id_for_label }}">{{ form.data_compra.label }}</label>
+        {{ form.data_compra }}
+        {{ form.data_compra.errors }}
+      </div>
+    </div>
+
+    <div class="form-field" style="background:#eaf4ee; padding:12px; border-radius:10px;">
+      <label for="{{ form.eh_fiado.id_for_label }}" style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer;">
+        {{ form.eh_fiado }}
+        <span>{{ form.eh_fiado.label }}</span>
+      </label>
+    </div>
+
+    <div id="campos-fiado" style="display:none;">
+      <div class="form-field">
+        <label for="{{ form.data_vencimento.id_for_label }}">{{ form.data_vencimento.label }}</label>
+        {{ form.data_vencimento }}
+        {% if form.data_vencimento.help_text %}<div class="help-text">{{ form.data_vencimento.help_text }}</div>{% endif %}
+        {{ form.data_vencimento.errors }}
+      </div>
+      <div class="form-field">
+        <label for="{{ form.valor_entrada.id_for_label }}">{{ form.valor_entrada.label }}</label>
+        {{ form.valor_entrada }}
+        {{ form.valor_entrada.errors }}
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="{{ form.forma_pagamento.id_for_label }}">{{ form.forma_pagamento.label }}</label>
+      {{ form.forma_pagamento }}
+      {{ form.forma_pagamento.errors }}
+    </div>
+
+    <button type="submit" class="btn btn-block">Registrar venda</button>
+  </form>
+</div>
+
+<script>
+  (function () {
+    const chk = document.getElementById('{{ form.eh_fiado.id_for_label }}');
+    const bloco = document.getElementById('campos-fiado');
+    if (!chk || !bloco) return;
+    function sync() {
+      bloco.style.display = chk.checked ? 'block' : 'none';
+    }
+    chk.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+{% endblock %}
